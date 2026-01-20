@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import com.example.demo.entity.User;
 import com.example.demo.service.impl.UserServiceImplV1;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,33 +16,42 @@ public class UserControllerV1 {
     @Autowired
     private UserServiceImplV1 userService;
 
+    // GET ALL
     @GetMapping
-    public List<User> getAllUsers() {
-        return userService.getAllUsers();
+    public ResponseEntity<List<User>> getAllUsers() {
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 
+    // GET BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUserById(@PathVariable Long id) {
+        return ResponseEntity.ok(userService.getUserById(id));
+    }
+
+    // POST
     @PostMapping
-    public User saveUser(@RequestBody User user) {
-        return userService.saveUser(user);
+    public ResponseEntity<User> saveUser(@RequestBody User user) {
+        return new ResponseEntity<>(userService.saveUser(user), HttpStatus.CREATED);
     }
-    @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable Long id) {
-        userService.deleteUserById(id);
-        return "User deleted successfully with id " + id;
-    }
+
+    // PUT
     @PutMapping("/{id}")
-    public User updateUser(@PathVariable Long id,
-                           @RequestBody User user) {
-        return userService.updateUser(id, user);
+    public ResponseEntity<User> updateUser(@PathVariable Long id,
+                                           @RequestBody User user) {
+        return ResponseEntity.ok(userService.updateUser(id, user));
     }
 
+    // PATCH
     @PatchMapping("/{id}/email")
-    public User updateEmail(@PathVariable Long id,
-                            @RequestBody User user) {
-        return userService.updateEmail(id, user.getEmail());
+    public ResponseEntity<User> updateEmail(@PathVariable Long id,
+                                            @RequestBody User user) {
+        return ResponseEntity.ok(userService.updateEmail(id, user.getEmail()));
     }
 
-
-
-
+    // DELETE
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
+        userService.deleteUserById(id);
+        return ResponseEntity.ok("User deleted successfully with id " + id);
+    }
 }
