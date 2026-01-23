@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+
 
 import java.util.List;
 
@@ -28,11 +30,7 @@ public class UserControllerV1 {
         return ResponseEntity.ok(userService.getUserById(id));
     }
 
-    // POST
-    @PostMapping
-    public ResponseEntity<User> saveUser(@RequestBody User user) {
-        return new ResponseEntity<>(userService.saveUser(user), HttpStatus.CREATED);
-    }
+
 
     // PUT
     @PutMapping("/{id}")
@@ -54,4 +52,9 @@ public class UserControllerV1 {
         userService.deleteUserById(id);
         return ResponseEntity.ok("User deleted successfully with id " + id);
     }
+    @PostMapping
+    public ResponseEntity<User> saveUser(@Valid @RequestBody User user) {
+        return new ResponseEntity<>(userService.saveUser(user), HttpStatus.CREATED);
+    }
+
 }
